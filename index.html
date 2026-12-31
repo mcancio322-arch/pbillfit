@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Asesoría online de entrenamiento y nutrición con Pecas. Plan hecho para ti, app propia y alguien detrás que te conoce.">
+<meta name="description" content="Asesoría online de fuerza y movilidad con Pecas. Plan hecho para ti, app propia y alguien detrás que te conoce.">
 <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pbillfit.com/">
 <meta property="og:site_name" content="PBILL">
 <meta property="og:title" content="PBILL — Asesoría Online">
-<meta property="og:description" content="Asesoría online de entrenamiento y nutrición con Pecas. Plan hecho para ti, app propia y alguien detrás que te conoce.">
+<meta property="og:description" content="Asesoría online de fuerza y movilidad con Pecas. Plan hecho para ti, app propia y alguien detrás que te conoce.">
 <meta property="og:image" content="https://pbillfit.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -120,7 +120,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 0 64px 80px;
+    padding: 100px 64px 64px;
     position: relative;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
@@ -157,7 +157,7 @@
 
   .hero-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(86px, 14vw, 180px);
+    font-size: clamp(86px, min(14vw, 17vh), 180px);
     line-height: 0.9;
     letter-spacing: -0.01em;
     color: var(--white);
@@ -366,6 +366,13 @@
     position: relative;
   }
 
+  /* 5 tarjetas: 3 arriba y 2 abajo, sin hueco */
+  @media (min-width: 769px) {
+    .profiles-grid { grid-template-columns: repeat(6, 1fr); }
+    .profile-card { grid-column: span 2; }
+    .profile-card:nth-child(n+4) { grid-column: span 3; }
+  }
+
   .profile-card:hover {
     border-left-color: var(--red);
     background: var(--card2);
@@ -389,7 +396,7 @@
 
   .includes-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 2px;
   }
 
@@ -946,11 +953,13 @@
     nav { padding: 0 20px; }
     #contacto .cta-steps { grid-template-columns: 1fr !important; }
     nav ul { display: none; }
-    #hero { padding: 80px 24px 60px; min-height: 100svh; }
+    #hero { padding: 88px 24px 36px; min-height: 0; }
+    .hero-tag { margin-bottom: 18px; }
+    .hero-slogan { margin-top: 20px; }
     .hero-number { display: none; }
     .hero-title { font-size: clamp(64px, 18vw, 100px); }
-    .hero-sub { font-size: 17px; max-width: 100%; }
-    .hero-actions { flex-direction: column; gap: 12px; align-items: flex-start; }
+    .hero-sub { font-size: 17px; max-width: 100%; margin-top: 20px; }
+    .hero-actions { flex-direction: column; gap: 12px; align-items: flex-start; margin-top: 26px; }
     .hero-actions .btn { width: 100%; justify-content: center; }
     section { padding: 60px 20px; }
     .section-title { font-size: clamp(36px, 9vw, 56px); }
@@ -992,13 +1001,37 @@
 <section id="hero">
   <div class="hero-bg-line"></div>
   <div class="hero-number">P</div>
-  <p class="hero-tag">Asesoría Online · Fuerza · Movilidad · Nutrición</p>
+  <p class="hero-tag">Asesoría Online · Fuerza · Movilidad</p>
   <h1 class="hero-title">FUERZA<br>PARA TODA<br>LA VIDA.</h1>
   <p class="hero-sub">La movilidad no es el objetivo: es lo que te deja entrenar fuerte durante años. Más rango, mejores posiciones y cargas que suben sin que el cuerpo te pase factura.</p>
   <div class="hero-slogan">« La intención es lo que cambia »</div>
   <div class="hero-actions">
     <a href="https://app.pbillfit.com/empezar" class="btn btn-primary">Quiero empezar →</a>
+    <a href="https://wa.me/34672737327?text=Hola%20Pecas%2C%20vengo%20de%20tu%20web%20y%20quiero%20saber%20m%C3%A1s%20de%20la%20asesor%C3%ADa." target="_blank" rel="noopener" class="btn btn-outline">Prefiero WhatsApp</a>
   </div>
+</section>
+
+<!-- LA APP -->
+<section id="app">
+  <p class="section-tag reveal">Cómo trabajamos</p>
+  <h2 class="section-title reveal">TODO EN TU MÓVIL.<br>NADA DE EXCEL.</h2>
+  <p class="section-sub reveal">Tu plan vive en una app hecha para la asesoría. La abres, entrenas y apuntas. Yo lo veo al momento.</p>
+  <div class="phones reveal">
+    <figure class="phone">
+      <div class="phone-frame"><img src="img/app-entreno.webp" alt="Pantalla de entrenamiento de la app PBILL" loading="lazy" width="560" height="1120"></div>
+      <figcaption><h3>Tu sesión del día</h3><p>Series, kilos y RIR en segundos. Cada ejercicio con su vídeo y mis correcciones.</p></figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="phone-frame"><img src="img/app-comida.webp" alt="Pantalla de comidas de la app PBILL" loading="lazy" width="560" height="1120"></div>
+      <figcaption><h3>Apunta lo que comes</h3><p>Marcas lo que comes y los macros se suman solos.</p></figcaption>
+    </figure>
+    <figure class="phone">
+      <div class="phone-frame"><img src="img/app-peso.webp" alt="Pantalla de progreso de peso de la app PBILL" loading="lazy" width="560" height="1120"></div>
+      <figcaption><h3>Tu progreso, a la vista</h3><p>Peso diario, media semanal y gráfica. Sin adivinar si vas bien.</p></figcaption>
+    </figure>
+  </div>
+  <div class="phone-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <p class="app-contrast reveal">Sin Excel que no carga en el móvil. Sin PDF perdido en el chat. Un enlace, y todo está ahí.</p>
 </section>
 
 <!-- LA MOVILIDAD ES EL MEDIO -->
@@ -1039,11 +1072,6 @@
       <p class="profile-desc">Espalda, rodillas, hombros. Lo aguantas porque crees que es normal. No lo es, y tiene solución.</p>
     </div>
     <div class="profile-card">
-      <span class="profile-emoji">🍽️</span>
-      <h3 class="profile-title">La nutrición te supera</h3>
-      <p class="profile-desc">No sabes qué comer, cuánto, ni cuándo. Pruebas dietas pero nada se mantiene a largo plazo.</p>
-    </div>
-    <div class="profile-card">
       <span class="profile-emoji">🎯</span>
       <h3 class="profile-title">Tienes un objetivo claro pero no el camino</h3>
       <p class="profile-desc">Perder grasa, ganar músculo, preparar una competición. Sabes a dónde quieres llegar, pero no cómo.</p>
@@ -1074,11 +1102,6 @@
     </div>
     <div class="include-item">
       <div class="include-check">✓</div>
-      <h3 class="include-title">Seguimiento nutricional completo</h3>
-      <p class="include-desc">Macros, calorías y ajustes según tu progreso real.</p>
-    </div>
-    <div class="include-item">
-      <div class="include-check">✓</div>
       <h3 class="include-title">Entrenamiento adaptado a tu cuerpo</h3>
       <p class="include-desc">Tu técnica, tus limitaciones, tu punto de partida.</p>
     </div>
@@ -1093,29 +1116,6 @@
       <p class="include-desc">Ajustamos el plan según cómo evoluciones. Nada se queda estancado.</p>
     </div>
   </div>
-</section>
-
-<!-- LA APP -->
-<section id="app">
-  <p class="section-tag reveal">Cómo trabajamos</p>
-  <h2 class="section-title reveal">TODO EN TU MÓVIL.<br>NADA DE EXCEL.</h2>
-  <p class="section-sub reveal">Tu plan vive en una app hecha para la asesoría. La abres, entrenas y apuntas. Yo lo veo al momento.</p>
-  <div class="phones reveal">
-    <figure class="phone">
-      <div class="phone-frame"><img src="img/app-entreno.webp" alt="Pantalla de entrenamiento de la app PBILL" loading="lazy" width="560" height="1120"></div>
-      <figcaption><h3>Tu sesión del día</h3><p>Series, kilos y RIR en segundos. Cada ejercicio con su vídeo y mis correcciones.</p></figcaption>
-    </figure>
-    <figure class="phone">
-      <div class="phone-frame"><img src="img/app-comida.webp" alt="Pantalla de nutrición de la app PBILL" loading="lazy" width="560" height="1120"></div>
-      <figcaption><h3>Tu dieta, sin calcular</h3><p>Marcas lo que comes y los macros se suman solos.</p></figcaption>
-    </figure>
-    <figure class="phone">
-      <div class="phone-frame"><img src="img/app-peso.webp" alt="Pantalla de progreso de peso de la app PBILL" loading="lazy" width="560" height="1120"></div>
-      <figcaption><h3>Tu progreso, a la vista</h3><p>Peso diario, media semanal y gráfica. Sin adivinar si vas bien.</p></figcaption>
-    </figure>
-  </div>
-  <div class="phone-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <p class="app-contrast reveal">Sin Excel que no carga en el móvil. Sin PDF perdido en el chat. Un enlace, y todo está ahí.</p>
 </section>
 
 <!-- NO ERES UN NÚMERO -->
@@ -1182,7 +1182,7 @@
       <div class="step-num">1</div>
       <div class="step-body">
         <div class="step-title">Rellenas el formulario</div>
-        <p class="step-desc">Cuéntame tus objetivos y situación actual</p>
+        <p class="step-desc">4 preguntas, 30 segundos. Luego hablamos por WhatsApp</p>
       </div>
     </div>
     <div class="step">
@@ -1235,12 +1235,13 @@
   <div style="max-width:720px; margin:0 auto;">
     <p class="section-tag reveal">¿Listo para empezar?</p>
     <h2 class="section-title reveal">UN FORMULARIO.<br>UN PASO.<br>TODO CAMBIA.</h2>
-    <p class="section-sub reveal" style="margin:0 auto 40px; text-align:center;">Rellena el formulario en menos de 5 minutos. Te contactaré en menos de 24 horas para agendar tu llamada gratuita y sin compromiso.</p>
+    <p class="section-sub reveal" style="margin:0 auto 40px; text-align:center;">Son 4 preguntas y 30 segundos. Después hablamos por WhatsApp y agendamos tu llamada gratuita y sin compromiso.</p>
 
     <div class="reveal" style="display:flex; flex-direction:column; align-items:center; gap:16px; margin-bottom:48px;">
       <a href="https://app.pbillfit.com/empezar" class="btn btn-primary" style="font-size:16px; padding:22px 56px; letter-spacing:0.25em; width:100%; max-width:400px; justify-content:center;">
         QUIERO EMPEZAR →
       </a>
+      <a href="https://wa.me/34672737327?text=Hola%20Pecas%2C%20vengo%20de%20tu%20web%20y%20quiero%20saber%20m%C3%A1s%20de%20la%20asesor%C3%ADa." target="_blank" rel="noopener" class="btn btn-outline" style="font-size:16px; padding:20px 56px; width:100%; max-width:400px; justify-content:center;">Prefiero WhatsApp</a>
       <p style="font-size:15px; color:var(--gray2); letter-spacing:0.08em;">Sin compromiso · Respuesta en menos de 24h</p>
     </div>
 
@@ -1305,6 +1306,10 @@
     });
   });
 
+// El botón flotante de WhatsApp se esconde si ya hay uno grande a la vista
+addEventListener('DOMContentLoaded',function(){var f=document.getElementById('whatsapp-btn'),L=document.querySelectorAll('.btn-outline[href*="wa.me"]'),v=new Set();if(!f||!window.IntersectionObserver)return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target);});f.classList.toggle('off',v.size>0);});L.forEach(function(b){o.observe(b);});});
+
 // Carrusel de capturas en el móvil: el punto rojo marca qué pantalla se ve
 (function(){var row=document.querySelector('.phones'),dots=document.querySelectorAll('.phone-dots i');if(!row||!dots.length)return;
 row.addEventListener('scroll',function(){var items=row.querySelectorAll('.phone'),mid=row.scrollLeft+row.clientWidth/2,best=0,bd=1e9;
@@ -1313,7 +1318,7 @@ dots.forEach(function(d,i){d.classList.toggle('on',i===best);});},{passive:true}
 </script>
 
 <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/34672737327" target="_blank" rel="noopener noreferrer" id="whatsapp-btn" aria-label="Contactar por WhatsApp">
+<a href="https://wa.me/34672737327?text=Hola%20Pecas%2C%20vengo%20de%20tu%20web%20y%20quiero%20saber%20m%C3%A1s%20de%20la%20asesor%C3%ADa." target="_blank" rel="noopener noreferrer" id="whatsapp-btn" aria-label="Contactar por WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="white">
     <path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.736 5.463 2.027 7.754L0 32l8.522-2.004A15.93 15.93 0 0 0 16 32c8.836 0 16-7.163 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.77-1.853l-.486-.289-5.055 1.189 1.226-4.918-.317-.504A13.236 13.236 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.352-1.16-2.717-1.293-.364-.133-.629-.199-.894.2-.265.398-1.027 1.292-1.259 1.558-.232.265-.464.298-.862.1-.398-.2-1.681-.62-3.2-1.974-1.183-1.054-1.981-2.356-2.213-2.754-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.199-.233.265-.399.398-.665.133-.265.066-.497-.033-.696-.1-.199-.894-2.155-1.225-2.95-.323-.775-.65-.67-.894-.683l-.762-.013c-.265 0-.696.1-1.061.497-.364.398-1.392 1.36-1.392 3.316 0 1.955 1.425 3.844 1.624 4.109.199.266 2.804 4.28 6.793 5.997.95.41 1.69.655 2.268.839.952.303 1.82.26 2.505.158.764-.114 2.352-.962 2.683-1.89.332-.928.332-1.724.232-1.89-.099-.166-.364-.265-.762-.464z"/>
   </svg>
@@ -1339,6 +1344,8 @@ dots.forEach(function(d,i){d.classList.toggle('on',i===best);});},{passive:true}
     transform: scale(1.1);
     box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5), 0 2px 8px rgba(0,0,0,0.3);
   }
+  /* Se esconde cuando ya se ve un botón "Prefiero WhatsApp", para no taparlo */
+  #whatsapp-btn.off { opacity: 0; visibility: hidden; pointer-events: none; }
   #whatsapp-btn:active {
     transform: scale(0.96);
   }
